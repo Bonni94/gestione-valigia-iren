@@ -8,3 +8,5 @@
 .area-group summary,.pack-area summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 2px 12px;font-weight:600;list-style-position:inside}
 .area-group summary::marker,.pack-area summary::marker{color:#697565}
 .area-group .list,.pack-area .list{padding-top:4px}
+
+.date-picker{display:grid;grid-template-columns:0.7fr 1.5fr 1fr;gap:6px}.date-picker select{border:1px solid #e0e3db;border-radius:11px;padding:11px;background:white;min-width:0;color:#242923}@media(max-width:520px){.date-picker{grid-template-columns:0.75fr 1.35fr 1fr;gap:4px}.date-picker select{padding:10px 6px}}
