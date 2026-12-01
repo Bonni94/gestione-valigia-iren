@@ -1,0 +1,8 @@
+{
+  "name": "Gestione valigia Irene",
+  "short_name": "Valigia",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f4ef",
+  "theme_color": "#556653"
+}
