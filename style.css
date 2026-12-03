@@ -10,3 +10,5 @@
 .area-group .list,.pack-area .list{padding-top:4px}
 
 .date-picker{display:grid;grid-template-columns:0.7fr 1.5fr 1fr;gap:6px}.date-picker select{border:1px solid #e0e3db;border-radius:11px;padding:11px;background:white;min-width:0;color:#242923}@media(max-width:520px){.date-picker{grid-template-columns:0.75fr 1.35fr 1fr;gap:4px}.date-picker select{padding:10px 6px}}
+
+.cloud-login{position:fixed;inset:0;z-index:30;background:#131713bb;display:grid;place-items:center;padding:18px}.cloud-login.hidden{display:none}.cloud-login-card{width:min(420px,100%);background:#fff;border-radius:20px;padding:24px;box-shadow:0 12px 40px #0003}.cloud-login-card h2{margin:0 0 8px}.cloud-login-card p{color:#70786d;line-height:1.45}.cloud-login-card form{display:flex;flex-direction:column;gap:10px}.cloud-login-card input{padding:12px;border:1px solid #dfe3da;border-radius:12px;font:inherit}.cloud-login-card button{width:100%}#cloudStatus{font-weight:600}
