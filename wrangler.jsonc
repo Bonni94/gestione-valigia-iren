@@ -15,6 +15,12 @@
     "binding": "ASSETS",
     "run_worker_first": [
       "/api/*"
+    ],
+    "exclude": [
+      ".git/**",
+      ".wrangler/**",
+      "**/.git/**",
+      "**/.wrangler/**"
     ]
   }
 }
