@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gestione-valigia-iren",
+  "compatibility_date": "2026-12-03",
+  "pages_build_output_dir": ".",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "la-mia-dispensa",
+      "database_id": "a4119973-045a-4507-a6b6-ac929ee35d57"
+    }
+  ]
+}
