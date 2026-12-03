@@ -67,12 +67,12 @@ function wireTrip(t){restoreDetails();document.getElementById('back').onclick=()
 function generate(t){
  const start=new Date((t.depart||'')+'T00:00:00'),end=new Date((t.return||t.depart||'')+'T00:00:00');
  const days=Math.max(1,Math.floor((end-start)/86400000)+1),items=[],byName=new Map();
- const add=(name,category,qty=1,origin='Regola')=>{name=canonicalName(name);if(!name)return;qty=Math.max(1,Math.round(Number(qty)||1));const key=name.toLowerCase();if(byName.has(key)){const hit=byName.get(key);hit.qty+=qty;hit.origins.push(origin);hit.originLabel=hit.origins.join(' · ')}else{const it={id:id(),name,category:category||'Utilità',qty,done:false,origins:[origin],originLabel:origin};items.push(it);byName.set(key,it)}};
+ const add=(name,category,qty=1,origin='Regola')=>{name=canonicalName(name);if(!name)return;qty=Math.max(1,Math.round(Number(qty)||1));const key=name.toLowerCase();if(byName.has(key)){const hit=byName.get(key);hit.qty=Math.max(hit.qty,qty);if(!hit.origins.includes(origin))hit.origins.push(origin);hit.originLabel=hit.origins.join(' · ')}else{const it={id:id(),name,category:category||'Utilità',qty,done:false,origins:[origin],originLabel:origin};items.push(it);byName.set(key,it)}};
  const cond=t.conditions||[],mods=t.modules||[],has=x=>cond.includes(x),mod=x=>mods.includes(x);
  const masterBy=n=>db.master.find(m=>canonicalName(m.name).toLowerCase()===canonicalName(n).toLowerCase());
  // Solo gli oggetti marcati "Sempre" entrano dal Master. Le voci manuali non si auto-inseriscono.
  for(const m of db.master){const name=canonicalName(m.name);if(!name)continue;const rule=m.packingRule||defaultRule(name);
- if(rule==='always')add(name,m.category,m.qty||1,'Master · sempre');
+ if(rule==='always')add(name,m.category,name==='Auricolari'?Math.max(2,Number(m.qty)||1):(m.qty||1),'Master · sempre');
  else if(rule==='condition'){const trigger=m.conditionTrigger||ruleDefaults.conditions[name];if(trigger==='Freddo'&&has('Freddo'))add(name,m.category,m.qty||1,'Condizione · Freddo');if(trigger==='Pioggia'&&has('Pioggia'))add(name,m.category,m.qty||1,'Condizione · Pioggia');if(trigger==='Ciclo'&&has('Ciclo'))add(name,m.category,m.qty||1,'Condizione · Ciclo');if(trigger==='Lavoro'&&has('Lavoro'))add(name,m.category,m.qty||1,'Condizione · Lavoro');if(trigger==='Aereo'&&t.transport==='Aereo')add(name,m.category,m.qty||1,'Trasporto · Aereo');if(trigger==='Mare / Pool'&&(has('Mare')||has('Pool')||mod('Mare / Vacanza balneare')))add(name,m.category,m.qty||1,'Condizione · Mare/Pool')}
  }
  // Essenziali con quantità legata alla durata: si generano una sola volta e non si sommano al Master.
